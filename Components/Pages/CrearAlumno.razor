@@ -1,0 +1,42 @@
+@page "/crear"
+@using MauiApp5.Models
+@using MauiApp5.Services
+@inject IAlumnoService AlumnoService
+@inject NavigationManager NavigationManager
+
+<h3>Crear Nuevo Alumno</h3>
+
+<EditForm Model="@nuevoAlumno" OnValidSubmit="Guardar">
+    <div class="form-group">
+        <label>Nombre:</label>
+        <InputText @bind-Value="nuevoAlumno.Nombre" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Email:</label>
+        <InputText @bind-Value="nuevoAlumno.Email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Edad:</label>
+        <InputNumber @bind-Value="nuevoAlumno.Edad" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <button type="button" class="btn btn-secondary" @onclick="Cancelar">Cancelar</button>
+</EditForm>
+
+@code {
+    private Alumno nuevoAlumno = new Alumno();
+
+    private void Guardar()
+    {
+        AlumnoService.Agregar(nuevoAlumno);
+        NavigationManager.NavigateTo("/");
+    }
+
+    private void Cancelar()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+}

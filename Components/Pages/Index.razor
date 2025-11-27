@@ -1,0 +1,74 @@
+@page "/"
+@using MauiApp5.Models
+@using MauiApp5.Services
+@inject IAlumnoService AlumnoService
+
+<h3>Lista de Alumnos</h3>
+
+<button class="btn btn-primary mb-3" @onclick="NuevoAlumno">
+    Agregar Nuevo Alumno
+</button>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Edad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var alumno in alumnos)
+        {
+            <tr>
+                <td>@alumno.Id</td>
+                <td>@alumno.Nombre</td>
+                <td>@alumno.Email</td>
+                <td>@alumno.Edad</td>
+                <td>
+                    <button class="btn btn-sm btn-warning" @onclick="() => EditarAlumno(alumno.Id)">
+                        Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" @onclick="() => EliminarAlumno(alumno.Id)">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Alumno> alumnos = new();
+
+    public Index(NavigationManager navigationManager)
+    {
+        NavigationManager = navigationManager;
+    }
+
+    protected override void OnInitialized()
+    {
+        alumnos = AlumnoService.ObtenerTodos();
+    }
+
+    private void NuevoAlumno()
+    {
+        NavigationManager.NavigateTo("/crear");
+    }
+
+    private void EditarAlumno(int id)
+    {
+        NavigationManager.NavigateTo($"/editar/{id}");
+    }
+
+    private void EliminarAlumno(int id)
+    {
+        AlumnoService.Eliminar(id);
+        alumnos = AlumnoService.ObtenerTodos();
+        StateHasChanged();
+    }
+
+    [Inject] public NavigationManager NavigationManager { get; set; }
+}
